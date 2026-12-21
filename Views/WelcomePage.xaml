@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HikePlanner.ViewModels"
+             x:Class="HikePlanner.Views.WelcomePage"
+             x:DataType="vm:WelcomeViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Bg}">
+
+    <Grid RowDefinitions="*,Auto" Padding="24,32,24,28">
+
+        <VerticalStackLayout Grid.Row="0" VerticalOptions="Center" Spacing="0">
+
+            <!-- Иллюстрация из макета: круг, горы, солнце и птицы -->
+            <AbsoluteLayout HeightRequest="300" HorizontalOptions="Fill">
+                <Ellipse AbsoluteLayout.LayoutBounds="0.5,0.5,236,236"
+                         AbsoluteLayout.LayoutFlags="PositionProportional"
+                         Fill="{StaticResource PrimarySoft}" />
+
+                <Path AbsoluteLayout.LayoutBounds="0.5,0.66,300,150"
+                      AbsoluteLayout.LayoutFlags="PositionProportional"
+                      Aspect="Fill"
+                      Data="M0 150 L105 18 L158 90 L212 8 L300 150 Z"
+                      Fill="{StaticResource Primary}" />
+
+                <Ellipse AbsoluteLayout.LayoutBounds="0.5,0.5,220,220"
+                         AbsoluteLayout.LayoutFlags="PositionProportional"
+                         IsVisible="False" />
+
+                <Ellipse AbsoluteLayout.LayoutBounds="0.73,0.34,40,40"
+                         AbsoluteLayout.LayoutFlags="PositionProportional"
+                         Fill="{StaticResource Accent}" />
+
+                <Path AbsoluteLayout.LayoutBounds="0.86,0.28,54,22"
+                      AbsoluteLayout.LayoutFlags="PositionProportional"
+                      Aspect="Fill"
+                      Data="M0 18 C8 4 20 4 26 14 M32 8 C38 -2 50 0 54 8"
+                      Stroke="{StaticResource TextSecondary}"
+                      StrokeThickness="2" />
+            </AbsoluteLayout>
+
+            <Label Text="Планировщик"
+                   FontSize="34"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource TextPrimary}" />
+
+            <Label Text="походов"
+                   FontSize="34"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource Primary}" />
+
+            <Label Text="Маршруты, снаряжение и команда —"
+                   FontSize="15"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource TextSecondary}"
+                   Margin="0,16,0,0" />
+
+            <Label Text="всё в одном приложении"
+                   FontSize="15"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{StaticResource TextSecondary}"
+                   Margin="0,4,0,0" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="14" Margin="0,24,0,0">
+            <Button Text="Войти"
+                    Command="{Binding GoToLoginCommand}"
+                    Style="{StaticResource PrimaryButton}" />
+            <Button Text="Создать аккаунт"
+                    Command="{Binding GoToRegisterCommand}"
+                    Style="{StaticResource OutlineButton}" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

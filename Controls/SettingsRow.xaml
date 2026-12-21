@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HikePlanner.Controls.SettingsRow"
+             x:Name="Root">
+
+    <!-- Строка настроек из макета профиля: заголовок, значение, шеврон или переключатель -->
+    <Border Style="{StaticResource Card}" Padding="16" MinimumHeightRequest="56">
+        <Border.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding Command, Source={x:Reference Root}}"
+                                  CommandParameter="{Binding CommandParameter, Source={x:Reference Root}}" />
+        </Border.GestureRecognizers>
+
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                <Label Text="{Binding Title, Source={x:Reference Root}}"
+                       FontSize="15"
+                       FontFamily="OpenSansRegular"
+                       TextColor="{Binding TitleColor, Source={x:Reference Root}}" />
+                <Label Text="{Binding Subtitle, Source={x:Reference Root}}"
+                       FontSize="12"
+                       TextColor="{StaticResource TextSecondary}"
+                       IsVisible="{Binding HasSubtitle, Source={x:Reference Root}}" />
+            </VerticalStackLayout>
+
+            <Label Grid.Column="1"
+                   Text="{Binding Value, Source={x:Reference Root}}"
+                   FontSize="13"
+                   TextColor="{StaticResource TextSecondary}"
+                   VerticalOptions="Center"
+                   IsVisible="{Binding HasValue, Source={x:Reference Root}}" />
+
+            <Switch Grid.Column="2"
+                    IsToggled="{Binding IsToggled, Source={x:Reference Root}, Mode=TwoWay}"
+                    IsVisible="{Binding ShowSwitch, Source={x:Reference Root}}"
+                    VerticalOptions="Center" />
+
+            <Path Grid.Column="2"
+                  Data="M0 0 L7 6 L0 12"
+                  Stroke="{StaticResource TextSecondary}"
+                  StrokeThickness="1.7"
+                  StrokeLineCap="Round"
+                  StrokeLineJoin="Round"
+                  WidthRequest="7"
+                  HeightRequest="12"
+                  VerticalOptions="Center"
+                  IsVisible="{Binding ShowChevron, Source={x:Reference Root}}" />
+        </Grid>
+    </Border>
+</ContentView>

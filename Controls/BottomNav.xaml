@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HikePlanner.Controls.BottomNav"
+             x:Name="Root">
+
+    <!-- Нижняя навигация из макетов: Походы · Создать · Профиль -->
+    <Grid RowDefinitions="1,Auto" BackgroundColor="{StaticResource Surface}" Padding="0,6,0,6">
+        <BoxView Grid.Row="0" HeightRequest="1" Color="{StaticResource Border}" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*" HeightRequest="56">
+            <VerticalStackLayout Grid.Column="0"
+                                 Spacing="3"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnTripsTapped" />
+                </VerticalStackLayout.GestureRecognizers>
+                <Path x:Name="TripsIcon"
+                      Data="M0 20 L0 8 L11 0 L22 8 L22 20"
+                      WidthRequest="22"
+                      HeightRequest="20"
+                      StrokeThickness="1.8"
+                      StrokeLineJoin="Round"
+                      HorizontalOptions="Center" />
+                <Label x:Name="TripsLabel"
+                       Text="Походы"
+                       FontSize="11"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="1"
+                                 Spacing="3"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCreateTapped" />
+                </VerticalStackLayout.GestureRecognizers>
+                <Path x:Name="CreateIcon"
+                      Data="M0 10 H20 M10 0 V20"
+                      WidthRequest="20"
+                      HeightRequest="20"
+                      StrokeThickness="2"
+                      StrokeLineCap="Round"
+                      HorizontalOptions="Center" />
+                <Label x:Name="CreateLabel"
+                       Text="Создать"
+                       FontSize="11"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="2"
+                                 Spacing="3"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center">
+                <VerticalStackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProfileTapped" />
+                </VerticalStackLayout.GestureRecognizers>
+                <Path x:Name="ProfileIcon"
+                      Data="M4.4 5.2 a5.2 5.2 0 1 1 10.4 0 a5.2 5.2 0 1 1 -10.4 0 M0 20 c1.5 -6 5 -8 9.4 -8 s7.9 2 9.4 8"
+                      WidthRequest="19"
+                      HeightRequest="20"
+                      StrokeThickness="1.8"
+                      HorizontalOptions="Center" />
+                <Label x:Name="ProfileLabel"
+                       Text="Профиль"
+                       FontSize="11"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentView>

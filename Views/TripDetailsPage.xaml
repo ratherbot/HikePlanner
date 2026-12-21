@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HikePlanner.ViewModels"
+             x:Class="HikePlanner.Views.TripDetailsPage"
+             x:DataType="vm:TripDetailsViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Bg}">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" />
+    </Shell.BackButtonBehavior>
+
+    <Grid>
+        <!-- Обложка похода -->
+        <Grid HeightRequest="240" VerticalOptions="Start">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#256A44" Offset="0" />
+                    <GradientStop Color="#2E7D4F" Offset="1" />
+                </LinearGradientBrush>
+            </Grid.Background>
+
+            <AbsoluteLayout InputTransparent="True">
+                <Path AbsoluteLayout.LayoutBounds="0,0.25,1,0.75"
+                      AbsoluteLayout.LayoutFlags="All"
+                      Aspect="Fill"
+                      Data="M0 200 L70 110 L120 160 L190 70 L260 170 L320 120 L390 190 L390 240 L0 240 Z"
+                      Fill="#2E7D4F" />
+                <Ellipse AbsoluteLayout.LayoutBounds="0.78,0.16,40,40"
+                         AbsoluteLayout.LayoutFlags="PositionProportional"
+                         Fill="{StaticResource Accent}" />
+            </AbsoluteLayout>
+
+            <Grid Padding="20,44,20,0" ColumnDefinitions="Auto,*,Auto" VerticalOptions="Start">
+                <Border WidthRequest="32"
+                        HeightRequest="32"
+                        BackgroundColor="#E6FFFFFF"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 16">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding BackCommand}" />
+                    </Border.GestureRecognizers>
+                    <Path Data="M8 0 L0 6 L8 12"
+                          Stroke="{StaticResource TextPrimary}"
+                          StrokeThickness="2"
+                          StrokeLineCap="Round"
+                          StrokeLineJoin="Round"
+                          WidthRequest="8"
+                          HeightRequest="12"
+                          HorizontalOptions="Center"
+                          VerticalOptions="Center" />
+                </Border>
+
+                <Border Grid.Column="2"
+                        WidthRequest="32"
+                        HeightRequest="32"
+                        BackgroundColor="#E6FFFFFF"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 16">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding MoreCommand}" />
+                    </Border.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="3"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center">
+                        <Ellipse Fill="{StaticResource TextPrimary}" WidthRequest="3" HeightRequest="3" />
+                        <Ellipse Fill="{StaticResource TextPrimary}" WidthRequest="3" HeightRequest="3" />
+                        <Ellipse Fill="{StaticResource TextPrimary}" WidthRequest="3" HeightRequest="3" />
+                    </HorizontalStackLayout>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Карточка-лист с деталями -->
+        <Border Margin="0,200,0,0"
+                BackgroundColor="{StaticResource Bg}"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 24,24,0,0">
+            <ScrollView>
+                <VerticalStackLayout Padding="24,26,24,28" Spacing="0">
+
+                    <Label Text="{Binding Trip.Title}"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           LineBreakMode="TailTruncation" />
+
+                    <HorizontalStackLayout Spacing="8" Margin="0,12,0,0">
+                        <Border BackgroundColor="{Binding Trip.StatusBackground}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 13"
+                                Padding="12,5">
+                            <Label Text="{Binding Trip.StatusLabel}"
+                                   FontSize="12"
+                                   TextColor="{Binding Trip.StatusTextColor}" />
+                        </Border>
+                        <Border BackgroundColor="{StaticResource SurfaceAlt}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 13"
+                                Padding="12,5">
+                            <Label Text="{Binding Trip.DatesLabel}"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextSecondary}" />
+                        </Border>
+                    </HorizontalStackLayout>
+
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" Margin="0,16,0,0">
+                        <Path Data="M6 0 a5.5 5.5 0 0 1 5.5 5.5 C11.5 9 6 14 6 14 S0.5 9 0.5 5.5 A5.5 5.5 0 0 1 6 0 Z"
+                              Stroke="{StaticResource TextSecondary}"
+                              StrokeThickness="1.5"
+                              WidthRequest="12"
+                              HeightRequest="14"
+                              VerticalOptions="Center" />
+                        <Label Grid.Column="1"
+                               Text="{Binding Trip.PlaceLine}"
+                               FontSize="13"
+                               TextColor="{StaticResource TextSecondary}"
+                               VerticalOptions="Center" />
+                    </Grid>
+
+                    <!-- Маршрут -->
+                    <Border Style="{StaticResource Card}" Padding="16" Margin="0,20,0,0">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenRouteCommand}" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                            <Border WidthRequest="40"
+                                    HeightRequest="40"
+                                    BackgroundColor="{StaticResource PrimarySoft}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 10"
+                                    VerticalOptions="Center">
+                                <Path Data="M0 18 L7 4 L13 12 L19 2"
+                                      Stroke="{StaticResource PrimaryDark}"
+                                      StrokeThickness="2"
+                                      StrokeLineCap="Round"
+                                      StrokeLineJoin="Round"
+                                      WidthRequest="19"
+                                      HeightRequest="20"
+                                      HorizontalOptions="Center"
+                                      VerticalOptions="Center" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                <Label Text="Маршрут" FontSize="15" FontAttributes="Bold" />
+                                <Label Text="{Binding Trip.RouteSummary}"
+                                       FontSize="12.5"
+                                       TextColor="{StaticResource TextSecondary}" />
+                            </VerticalStackLayout>
+                            <Path Grid.Column="2"
+                                  Data="M0 0 L7 6 L0 12"
+                                  Stroke="{StaticResource TextSecondary}"
+                                  StrokeThickness="1.8"
+                                  StrokeLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  WidthRequest="7"
+                                  HeightRequest="12"
+                                  VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Снаряжение -->
+                    <Border Style="{StaticResource Card}" Padding="16" Margin="0,12,0,0">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenGearCommand}" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                            <Border WidthRequest="40"
+                                    HeightRequest="40"
+                                    BackgroundColor="{StaticResource PrimarySoft}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 10"
+                                    VerticalOptions="Center">
+                                <Path Data="M0 6 H16 V18 H0 Z M4 6 V4 A4 4 0 0 1 12 4 V6 M0 11 H16"
+                                      Stroke="{StaticResource PrimaryDark}"
+                                      StrokeThickness="1.7"
+                                      WidthRequest="16"
+                                      HeightRequest="18"
+                                      HorizontalOptions="Center"
+                                      VerticalOptions="Center" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                <Label Text="Снаряжение" FontSize="15" FontAttributes="Bold" />
+                                <Label Text="{Binding Trip.GearDetail}"
+                                       FontSize="12.5"
+                                       TextColor="{StaticResource TextSecondary}" />
+                            </VerticalStackLayout>
+                            <Path Grid.Column="2"
+                                  Data="M0 0 L7 6 L0 12"
+                                  Stroke="{StaticResource TextSecondary}"
+                                  StrokeThickness="1.8"
+                                  StrokeLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  WidthRequest="7"
+                                  HeightRequest="12"
+                                  VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                    <!-- Участники -->
+                    <Border Style="{StaticResource Card}" Padding="16" Margin="0,12,0,0">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenMembersCommand}" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                            <Border WidthRequest="40"
+                                    HeightRequest="40"
+                                    BackgroundColor="{StaticResource PrimarySoft}"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 10"
+                                    VerticalOptions="Center">
+                                <Path Data="M4 0 a3.5 3.5 0 1 1 0 7 a3.5 3.5 0 1 1 0 -7 M11 0 a3.5 3.5 0 1 1 0 7 a3.5 3.5 0 1 1 0 -7 M0 16 c1 -4.5 2.5 -6.5 4.5 -6.5 s3.5 2 4.5 6.5 M7 16 c1 -4.5 2.5 -6.5 4.5 -6.5 s3.5 2 4.5 6.5"
+                                      Stroke="{StaticResource PrimaryDark}"
+                                      StrokeThickness="1.7"
+                                      WidthRequest="18"
+                                      HeightRequest="18"
+                                      HorizontalOptions="Center"
+                                      VerticalOptions="Center" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                <Label Text="Участники" FontSize="15" FontAttributes="Bold" />
+                                <Label Text="{Binding Trip.MembersDetail}"
+                                       FontSize="12.5"
+                                       TextColor="{StaticResource TextSecondary}" />
+                            </VerticalStackLayout>
+                            <Path Grid.Column="2"
+                                  Data="M0 0 L7 6 L0 12"
+                                  Stroke="{StaticResource TextSecondary}"
+                                  StrokeThickness="1.8"
+                                  StrokeLineCap="Round"
+                                  StrokeLineJoin="Round"
+                                  WidthRequest="7"
+                                  HeightRequest="12"
+                                  VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+
+                    <Button Text="Открыть чек-лист готовности"
+                            Command="{Binding OpenGearCommand}"
+                            Style="{StaticResource PrimaryButton}"
+                            Margin="0,24,0,0" />
+                </VerticalStackLayout>
+            </ScrollView>
+        </Border>
+    </Grid>
+</ContentPage>

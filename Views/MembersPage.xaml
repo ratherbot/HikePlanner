@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HikePlanner.ViewModels"
+             xmlns:models="clr-namespace:HikePlanner.Models"
+             x:Class="HikePlanner.Views.MembersPage"
+             x:DataType="vm:MembersViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Bg}">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" />
+    </Shell.BackButtonBehavior>
+
+    <ContentPage.Resources>
+        <DataTemplate x:Key="MemberCard" x:DataType="models:TripMember">
+            <VerticalStackLayout Spacing="0">
+                <Border Style="{StaticResource Card}" Padding="16" Margin="0,0,0,12">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Border WidthRequest="44"
+                                HeightRequest="44"
+                                BackgroundColor="{StaticResource Primary}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 22"
+                                VerticalOptions="Center">
+                            <Label Text="{Binding Initials}"
+                                   TextColor="White"
+                                   FontSize="15"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                            <Label Text="{Binding Name}" FontSize="15" FontAttributes="Bold" />
+                            <Label Text="{Binding RoleLabel}"
+                                   FontSize="12.5"
+                                   TextColor="{StaticResource TextSecondary}" />
+                        </VerticalStackLayout>
+
+                        <Border Grid.Column="2"
+                                BackgroundColor="{Binding StatusBackground}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 13"
+                                Padding="12,5"
+                                VerticalOptions="Center">
+                            <Label Text="{Binding StatusLabel}"
+                                   FontSize="12"
+                                   TextColor="{Binding StatusTextColor}" />
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <Label Text="отозвать приглашение"
+                       IsVisible="{Binding CanRevoke}"
+                       FontSize="11"
+                       TextColor="{StaticResource Error}"
+                       HorizontalOptions="End"
+                       Margin="0,-6,4,10">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRevokeTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </VerticalStackLayout>
+        </DataTemplate>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,20,24,28" Spacing="0">
+
+            <Grid ColumnDefinitions="40,*,40" HeightRequest="44">
+                <Path Data="M12 0 L0 12 L12 24"
+                      Stroke="{StaticResource TextPrimary}"
+                      StrokeThickness="2.2"
+                      StrokeLineCap="Round"
+                      StrokeLineJoin="Round"
+                      WidthRequest="12"
+                      HeightRequest="24"
+                      HorizontalOptions="Start"
+                      VerticalOptions="Center">
+                    <Path.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding BackCommand}" />
+                    </Path.GestureRecognizers>
+                </Path>
+                <Label Grid.Column="1"
+                       Text="Участники"
+                       Style="{StaticResource H2}"
+                       HorizontalTextAlignment="Center"
+                       VerticalOptions="Center" />
+            </Grid>
+
+            <Label Text="{Binding TripTitle}"
+                   FontSize="13"
+                   TextColor="{StaticResource TextSecondary}"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,4,0,0" />
+
+            <Label Text="{Binding CountLabel}"
+                   Style="{StaticResource Body}"
+                   Margin="0,18,0,12" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Members}"
+                                 BindableLayout.ItemTemplate="{StaticResource MemberCard}"
+                                 Spacing="0" />
+
+            <Button Text="+ Пригласить по ссылке"
+                    Command="{Binding InviteLinkCommand}"
+                    Style="{StaticResource OutlineButton}"
+                    Margin="0,16,0,0" />
+
+            <Label Text="Ссылку можно отправить в мессенджер —"
+                   FontSize="12.5"
+                   TextColor="{StaticResource TextSecondary}"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,18,0,0" />
+            <Label Text="участник появится в списке после входа"
+                   FontSize="12.5"
+                   TextColor="{StaticResource TextSecondary}"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,4,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

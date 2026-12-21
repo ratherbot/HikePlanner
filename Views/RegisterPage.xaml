@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HikePlanner.ViewModels"
+             xmlns:controls="clr-namespace:HikePlanner.Controls"
+             x:Class="HikePlanner.Views.RegisterPage"
+             x:DataType="vm:RegisterViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Bg}">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" />
+    </Shell.BackButtonBehavior>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,20,24,28">
+
+            <Grid ColumnDefinitions="40,*,40" HeightRequest="44">
+                <Path x:Name="BackIcon"
+                      Data="M12 0 L0 12 L12 24"
+                      Stroke="{StaticResource TextPrimary}"
+                      StrokeThickness="2.2"
+                      StrokeLineCap="Round"
+                      StrokeLineJoin="Round"
+                      WidthRequest="12"
+                      HeightRequest="24"
+                      HorizontalOptions="Start"
+                      VerticalOptions="Center">
+                    <Path.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding BackCommand}" />
+                    </Path.GestureRecognizers>
+                </Path>
+                <Label Grid.Column="1"
+                       Text="Регистрация"
+                       Style="{StaticResource H2}"
+                       HorizontalTextAlignment="Center"
+                       VerticalOptions="Center" />
+            </Grid>
+
+            <Border IsVisible="{Binding HasFormError}"
+                    BackgroundColor="{StaticResource ErrorSoft}"
+                    Stroke="{StaticResource Error}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="14,12"
+                    Margin="0,16,0,0">
+                <Label Text="{Binding FormError}" TextColor="{StaticResource Error}" FontSize="13" />
+            </Border>
+
+            <controls:InputField Caption="Имя"
+                                 Placeholder="Как к вам обращаться?"
+                                 Text="{Binding Name}"
+                                 Error="{Binding NameError}"
+                                 Margin="0,20,0,0" />
+
+            <controls:InputField Caption="Email"
+                                 Placeholder="you@example.com"
+                                 KeyboardType="Email"
+                                 Text="{Binding Email}"
+                                 Error="{Binding EmailError}"
+                                 Margin="0,14,0,0" />
+
+            <controls:InputField Caption="Пароль"
+                                 Placeholder="Минимум 8 символов"
+                                 IsPassword="True"
+                                 Text="{Binding Password}"
+                                 Error="{Binding PasswordError}"
+                                 Margin="0,14,0,0" />
+
+            <controls:InputField Caption="Повторите пароль"
+                                 Placeholder="Ещё раз"
+                                 IsPassword="True"
+                                 Text="{Binding ConfirmPassword}"
+                                 Error="{Binding ConfirmError}"
+                                 Margin="0,14,0,0" />
+
+            <Border BackgroundColor="{StaticResource PrimarySoft}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="16,12"
+                    Margin="0,16,0,0">
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="{Binding PasswordHint}"
+                           FontSize="12"
+                           TextColor="{StaticResource PrimaryDark}" />
+                    <Label Text="Слабый пароль"
+                           FontSize="12"
+                           TextColor="{StaticResource Error}"
+                           IsVisible="{Binding IsPasswordWeak}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Создать аккаунт"
+                    Command="{Binding CreateAccountCommand}"
+                    Style="{StaticResource PrimaryButton}"
+                    Margin="0,26,0,0" />
+
+            <Label Text="Регистрируясь, вы принимаете условия"
+                   FontSize="12"
+                   TextColor="{StaticResource TextSecondary}"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,24,0,0" />
+            <Label Text="использования и политику конфиденциальности"
+                   FontSize="12"
+                   TextColor="{StaticResource TextSecondary}"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,2,0,0" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="{StaticResource Primary}"
+                               Margin="0,14,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

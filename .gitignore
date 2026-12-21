@@ -1,0 +1,26 @@
+## Build results
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userprefs
+
+## IDE
+.vs/
+.vscode/
+.idea/
+*.swp
+
+## MAUI / Windows
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+AppPackages/
+*.binlog
+
+## OS
+Thumbs.db
+.DS_Store

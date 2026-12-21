@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!--
+        Палитра приложения «Планировщик походов».
+        Цвета взяты из макетов (папка C:\aHomework\p\s, файлы 01..14 *.svg).
+    -->
+
+    <!-- Основные -->
+    <Color x:Key="Primary">#2E7D4F</Color>
+    <Color x:Key="PrimaryDark">#256A44</Color>
+    <Color x:Key="PrimarySoft">#E4F0E9</Color>
+
+    <!-- Фоны и поверхности -->
+    <Color x:Key="Bg">#F5F7F5</Color>
+    <Color x:Key="Surface">#FFFFFF</Color>
+    <Color x:Key="SurfaceAlt">#EEF1EE</Color>
+
+    <!-- Текст -->
+    <Color x:Key="TextPrimary">#1C2620</Color>
+    <Color x:Key="TextSecondary">#5C6B62</Color>
+    <Color x:Key="TextMuted">#9AA8A0</Color>
+
+    <!-- Границы -->
+    <Color x:Key="Border">#DCE3DD</Color>
+
+    <!-- Состояния -->
+    <Color x:Key="Error">#C94B3C</Color>
+    <Color x:Key="ErrorSoft">#FBEBE9</Color>
+    <Color x:Key="Warning">#A9791F</Color>
+    <Color x:Key="WarningSoft">#FDF3E1</Color>
+    <Color x:Key="Accent">#E8A33D</Color>
+
+    <!-- Базовые -->
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Black">#000000</Color>
+    <Color x:Key="Transparent">#00000000</Color>
+
+</ResourceDictionary>

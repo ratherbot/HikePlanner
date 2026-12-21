@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HikePlanner.Controls.InputField"
+             x:Name="Root">
+
+    <VerticalStackLayout Spacing="8">
+        <Label Text="{Binding Caption, Source={x:Reference Root}}"
+               IsVisible="{Binding HasCaption, Source={x:Reference Root}}"
+               Style="{StaticResource FieldCaption}" />
+
+        <Border x:Name="FieldBorder"
+                BackgroundColor="{StaticResource Surface}"
+                Stroke="{StaticResource Border}"
+                StrokeThickness="1.6"
+                StrokeShape="RoundRectangle 12"
+                Padding="14,0">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" HeightRequest="50">
+                <Entry x:Name="Input"
+                       Grid.Column="0"
+                       Text="{Binding Text, Source={x:Reference Root}, Mode=TwoWay}"
+                       Placeholder="{Binding Placeholder, Source={x:Reference Root}}"
+                       ClearButtonVisibility="Never"
+                       VerticalOptions="Center"
+                       Focused="OnEntryFocused"
+                       Unfocused="OnEntryUnfocused" />
+
+                <Grid Grid.Column="1"
+                      WidthRequest="22"
+                      HeightRequest="22"
+                      VerticalOptions="Center"
+                      IsVisible="{Binding IsPassword, Source={x:Reference Root}}">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTogglePasswordTapped" />
+                    </Grid.GestureRecognizers>
+                    <Ellipse x:Name="EyeRing"
+                             Stroke="{StaticResource TextSecondary}"
+                             StrokeThickness="1.6"
+                             WidthRequest="19"
+                             HeightRequest="19"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center" />
+                    <Ellipse x:Name="EyeDot"
+                             Fill="{StaticResource TextSecondary}"
+                             WidthRequest="6"
+                             HeightRequest="6"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center" />
+                </Grid>
+            </Grid>
+        </Border>
+
+        <Label x:Name="ErrorLabel"
+               Text="{Binding Error, Source={x:Reference Root}}"
+               IsVisible="{Binding HasError, Source={x:Reference Root}}"
+               TextColor="{StaticResource Error}"
+               FontSize="12" />
+    </VerticalStackLayout>
+</ContentView>

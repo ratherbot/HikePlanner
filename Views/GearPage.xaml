@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HikePlanner.ViewModels"
+             xmlns:models="clr-namespace:HikePlanner.Models"
+             xmlns:controls="clr-namespace:HikePlanner.Controls"
+             x:Class="HikePlanner.Views.GearPage"
+             x:DataType="vm:GearViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Bg}">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" />
+    </Shell.BackButtonBehavior>
+
+    <ContentPage.Resources>
+        <DataTemplate x:Key="GearRow" x:DataType="models:GearItem">
+            <VerticalStackLayout Spacing="0">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16" Padding="0,12">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnGearTapped" />
+                    </Grid.GestureRecognizers>
+
+                    <Border WidthRequest="24"
+                            HeightRequest="24"
+                            BackgroundColor="{Binding CheckBackground}"
+                            Stroke="{Binding CheckStroke}"
+                            StrokeThickness="{Binding CheckStrokeThickness}"
+                            StrokeShape="RoundRectangle 7"
+                            VerticalOptions="Center">
+                        <Path Data="M0 6 L4 10 L10 1"
+                              Stroke="White"
+                              StrokeThickness="2.2"
+                              StrokeLineCap="Round"
+                              StrokeLineJoin="Round"
+                              WidthRequest="10"
+                              HeightRequest="11"
+                              IsVisible="{Binding CheckMarkVisible}"
+                              HorizontalOptions="Center"
+                              VerticalOptions="Center" />
+                    </Border>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                        <Label Text="{Binding Name}"
+                               FontSize="15"
+                               TextColor="{Binding NameColor}"
+                               TextDecorations="{Binding NameDecorations}" />
+                        <Label Text="{Binding Note}"
+                               FontSize="12.5"
+                               TextColor="{StaticResource TextSecondary}" />
+                    </VerticalStackLayout>
+                </Grid>
+                <BoxView HeightRequest="1" Color="{StaticResource SurfaceAlt}" />
+            </VerticalStackLayout>
+        </DataTemplate>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,20,24,28" Spacing="0">
+
+            <Grid ColumnDefinitions="40,*,40" HeightRequest="44">
+                <Path Data="M12 0 L0 12 L12 24"
+                      Stroke="{StaticResource TextPrimary}"
+                      StrokeThickness="2.2"
+                      StrokeLineCap="Round"
+                      StrokeLineJoin="Round"
+                      WidthRequest="12"
+                      HeightRequest="24"
+                      HorizontalOptions="Start"
+                      VerticalOptions="Center">
+                    <Path.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding BackCommand}" />
+                    </Path.GestureRecognizers>
+                </Path>
+                <Label Grid.Column="1"
+                       Text="Снаряжение"
+                       Style="{StaticResource H2}"
+                       HorizontalTextAlignment="Center"
+                       VerticalOptions="Center" />
+            </Grid>
+
+            <Label Text="{Binding TripTitle}"
+                   FontSize="13"
+                   TextColor="{StaticResource TextSecondary}"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,4,0,0" />
+
+            <controls:ProgressTrack Value="{Binding Progress}" HeightRequest="10" Margin="0,22,0,0" />
+
+            <Grid ColumnDefinitions="*,Auto" Margin="0,12,0,0">
+                <Label Text="{Binding GearSummary}"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource PrimaryDark}" />
+                <Label Grid.Column="1"
+                       Text="{Binding GearPercentLabel}"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextSecondary}" />
+            </Grid>
+
+            <Label Text="Общее снаряжение"
+                   Style="{StaticResource SectionTitle}"
+                   Margin="0,26,0,4" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding SharedItems}"
+                                 BindableLayout.ItemTemplate="{StaticResource GearRow}"
+                                 Spacing="0" />
+
+            <Label Text="Личное"
+                   Style="{StaticResource SectionTitle}"
+                   Margin="0,22,0,4" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding PersonalItems}"
+                                 BindableLayout.ItemTemplate="{StaticResource GearRow}"
+                                 Spacing="0" />
+
+            <Button Text="+ Добавить предмет"
+                    Command="{Binding AddItemCommand}"
+                    Style="{StaticResource SoftButton}"
+                    Margin="0,28,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

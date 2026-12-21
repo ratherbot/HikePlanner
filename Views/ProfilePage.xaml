@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HikePlanner.ViewModels"
+             xmlns:controls="clr-namespace:HikePlanner.Controls"
+             x:Class="HikePlanner.Views.ProfilePage"
+             x:DataType="vm:ProfileViewModel"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Bg}">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="24,44,24,24" Spacing="0">
+
+                <Label Text="Профиль" Style="{StaticResource H1}" />
+
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16" Margin="0,24,0,0">
+                    <Border WidthRequest="72"
+                            HeightRequest="72"
+                            BackgroundColor="{StaticResource Primary}"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 36"
+                            VerticalOptions="Center">
+                        <Label Text="{Binding Initials}"
+                               TextColor="White"
+                               FontSize="26"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Border>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="6" VerticalOptions="Center">
+                        <Label Text="{Binding Name}" FontSize="19" FontAttributes="Bold" />
+                        <Label Text="{Binding Email}" FontSize="13.5" TextColor="{StaticResource TextSecondary}" />
+                        <Border BackgroundColor="{StaticResource SurfaceAlt}"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 13"
+                                Padding="12,5"
+                                HorizontalOptions="Start">
+                            <Label Text="{Binding StatsLabel}"
+                                   FontSize="12"
+                                   TextColor="{StaticResource TextSecondary}" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Label Text="Настройки" Style="{StaticResource SectionTitle}" Margin="0,28,0,10" />
+
+                <controls:SettingsRow Title="Уведомления"
+                                      Value="пуш и email"
+                                      Command="{Binding SettingsCommand}"
+                                      CommandParameter="Уведомления" />
+
+                <controls:SettingsRow Title="Единицы и карты"
+                                      Value="км · офлайн-карты"
+                                      Command="{Binding SettingsCommand}"
+                                      CommandParameter="Единицы и карты"
+                                      Margin="0,10,0,0" />
+
+                <controls:SettingsRow Title="Приватность"
+                                      Command="{Binding SettingsCommand}"
+                                      CommandParameter="Приватность"
+                                      Margin="0,10,0,0" />
+
+                <controls:SettingsRow Title="Демо: пустой список"
+                                      Subtitle="Показать пустое состояние походов"
+                                      ShowSwitch="True"
+                                      IsToggled="{Binding EmptyDemo}"
+                                      Margin="0,10,0,0" />
+
+                <Label Text="О приложении" Style="{StaticResource SectionTitle}" Margin="0,24,0,10" />
+
+                <controls:SettingsRow Title="Версия"
+                                      Value="{Binding VersionLabel}"
+                                      Command="{Binding SettingsCommand}"
+                                      CommandParameter="Версия" />
+
+                <controls:SettingsRow Title="Обратная связь"
+                                      Command="{Binding SettingsCommand}"
+                                      CommandParameter="Обратная связь"
+                                      Margin="0,10,0,0" />
+
+                <controls:SettingsRow Title="Выйти"
+                                      IsDestructive="True"
+                                      Command="{Binding LogoutCommand}"
+                                      Margin="0,10,0,0" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <controls:BottomNav Grid.Row="1" ActiveTab="Profile" />
+    </Grid>
+</ContentPage>
