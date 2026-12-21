@@ -27,7 +27,7 @@
 |---|---|---|
 | ![Мои походы](Docs/screens/05_trips.png) | ![Поход](Docs/screens/07_trip_details.png) | ![Снаряжение](Docs/screens/08_gear.png) |
 
-Ещё скриншоты — в папке [`Docs/screens`](Docs/screens), макеты 14 экранов — в [`Docs/prototype`](Docs/prototype).
+Ещё скриншоты — в папке [`Docs/screens`](Docs/screens).
 
 ## Как запустить
 
@@ -61,7 +61,7 @@ HikePlanner/
 ├── Mvvm/          ObservableObject, RelayCommand, AsyncRelayCommand, BaseViewModel, ServiceHelper
 ├── Handlers/      BorderlessControls — стилизация нативных полей ввода
 ├── Resources/     Colors.xaml, Styles.xaml, шрифты, иконка, сплэш
-└── Docs/          паспорт проекта, презентация, скриншоты, макеты
+└── Docs/          паспорт проекта, презентация, скриншоты
 ```
 
 Навигация: корневые маршруты Shell `//welcome`, `//login`, `//trips`, `//create`, `//profile`
@@ -76,7 +76,6 @@ HikePlanner/
 | Паспорт проекта (PDF) | [`Docs/Паспорт_проекта.pdf`](Docs/Паспорт_проекта.pdf) |
 | Паспорт проекта (Markdown) | [`Docs/Паспорт_проекта.md`](Docs/Паспорт_проекта.md) |
 | Презентация (14 слайдов) | [`Docs/Презентация_проекта.pptx`](Docs/Презентация_проекта.pptx) |
-| Кликабельный прототип (макеты) | [`Docs/prototype`](Docs/prototype) |
 
 PDF презентации экспортируется из PowerPoint: «Файл → Экспорт → Создать PDF».
 
