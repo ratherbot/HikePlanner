@@ -48,7 +48,7 @@ public class GearItem : ObservableObject
         }
     }
 
-    /// <summary>Подпись под названием: «Общее · несёт Айрат» / «У каждого свой».</summary>
+    /// <summary>Подпись под названием: «Общее · несёт Алексей» / «У каждого свой».</summary>
     public string Note => IsShared
         ? string.IsNullOrWhiteSpace(Carrier) ? "Общее" : $"Общее · несёт {Carrier}"
         : "У каждого свой";

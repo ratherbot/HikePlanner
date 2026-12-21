@@ -99,10 +99,10 @@ public class TripStore
                 ("Озеро Аккемское — финиш", "68 км", 68)),
             Gear = GearTemplates.Weekend(0, 1, 3, 5, 6, 7, 8, 9, 10, 13, 14, 15, 16, 17, 18, 19, 20, 22),
             Members = Members(
-                ("Ильмир Бухарбаев", "Организатор", MemberStatus.Confirmed, true),
-                ("Айрат Галиев", "Штурман", MemberStatus.Confirmed, false),
-                ("Марсель Сафин", "Снаряжение", MemberStatus.Invited, false),
-                ("Лилия Калимуллина", "Медик", MemberStatus.Invited, false)),
+                ("Пользователь Пользователь", "Организатор", MemberStatus.Confirmed, true),
+                ("Алексей Морозов", "Штурман", MemberStatus.Confirmed, false),
+                ("Максим Соколов", "Снаряжение", MemberStatus.Invited, false),
+                ("Елена Кузнецова", "Медик", MemberStatus.Invited, false)),
         });
 
         _trips.Add(new Trip
@@ -121,8 +121,8 @@ public class TripStore
                 ("Ущелье Рамзая — финиш", "24 км", 24)),
             Gear = Packed(GearTemplates.Weekend().Take(20).ToList(), 0, 2, 4, 6, 8, 10, 12, 14, 16),
             Members = Members(
-                ("Ильмир Бухарбаев", "Организатор", MemberStatus.Confirmed, true),
-                ("Айрат Галиев", "Штурман", MemberStatus.Invited, false)),
+                ("Пользователь Пользователь", "Организатор", MemberStatus.Confirmed, true),
+                ("Алексей Морозов", "Штурман", MemberStatus.Invited, false)),
         });
 
         _trips.Add(new Trip
@@ -141,12 +141,12 @@ public class TripStore
                 ("Тёплое озеро — финиш", "42 км", 42)),
             Gear = Packed(GearTemplates.Weekend().Take(20).ToList(), 0, 1, 10),
             Members = Members(
-                ("Ильмир Бухарбаев", "Организатор", MemberStatus.Confirmed, true),
-                ("Айрат Галиев", "Штурман", MemberStatus.Confirmed, false),
-                ("Марсель Сафин", "Снаряжение", MemberStatus.Invited, false),
-                ("Лилия Калимуллина", "Медик", MemberStatus.Invited, false),
-                ("Тимур Валеев", "Логистика", MemberStatus.Invited, false),
-                ("Дина Ахметова", "Питание", MemberStatus.Invited, false)),
+                ("Пользователь Пользователь", "Организатор", MemberStatus.Confirmed, true),
+                ("Алексей Морозов", "Штурман", MemberStatus.Confirmed, false),
+                ("Максим Соколов", "Снаряжение", MemberStatus.Invited, false),
+                ("Елена Кузнецова", "Медик", MemberStatus.Invited, false),
+                ("Дмитрий Волков", "Логистика", MemberStatus.Invited, false),
+                ("Анна Лебедева", "Питание", MemberStatus.Invited, false)),
         });
     }
 

@@ -31,7 +31,7 @@ public class FakeAuthService
 
     private readonly List<(User User, string Password)> _accounts = new()
     {
-        (new User { Name = "Ильмир Бухарбаев", Email = DemoEmail }, DemoPassword),
+        (new User { Name = "Пользователь Пользователь", Email = DemoEmail }, DemoPassword),
     };
 
     public async Task<AuthResult> SignInAsync(string email, string password)
