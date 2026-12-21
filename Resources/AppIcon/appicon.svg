@@ -1,4 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="456" height="456" viewBox="0 0 456 456">
-  <rect width="456" height="456" fill="#2E7D4F"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Фон -->
+  <rect width="1024" height="1024" fill="#F7F3E7"/>
+
+  <!-- Гора -->
+  <path d="M0 545 L497 88 L702 300 L728 260 L1024 545
+           C880 585 760 560 640 575
+           C480 592 300 570 0 545 Z"
+        fill="#2E5744"/>
+
+  <!-- Тропа: лента -->
+  <path d="M-20 806
+           C56 762 92 700 150 682
+           C212 662 252 694 300 664
+           C340 638 318 598 300 572
+           C282 546 302 514 342 492
+           C392 464 430 442 462 414"
+        fill="none" stroke="#CE5A1C" stroke-width="46" stroke-linecap="butt"/>
+  <!-- Тропа: сужение на вершине -->
+  <path d="M447 397 L477 431 L503 378 Z" fill="#CE5A1C"/>
+
+  <!-- Рюкзак: тень -->
+  <ellipse cx="844" cy="814" rx="150" ry="22" fill="#E7DFC8"/>
+
+  <g transform="translate(846 697) scale(1.12) rotate(-4) translate(-846 -697)">
+    <!-- лямка (сзади) -->
+    <path d="M912 618 C972 640 972 752 912 790"
+          fill="none" stroke="#B44C1C" stroke-width="24" stroke-linecap="round"/>
+
+    <!-- корпус -->
+    <path d="M736 806 L736 660
+             C736 626 762 606 798 606
+             L898 606 C934 606 956 626 956 660
+             L956 806 Z"
+          fill="#C9551F"/>
+
+    <!-- боковой карман -->
+    <path d="M714 726 C714 716 720 710 730 710
+             L752 710 L752 796 L730 796
+             C720 796 714 790 714 780 Z"
+          fill="#BF4E1B"/>
+    <path d="M714 726 C714 716 720 710 730 710 L752 710"
+          fill="none" stroke="#A9481A" stroke-width="7"/>
+
+    <!-- клапан -->
+    <path d="M728 686 C728 620 760 590 804 590
+             L894 590 C938 590 962 620 962 686
+             C898 718 786 718 728 686 Z"
+          fill="#D2601F"/>
+
+    <!-- шов под клапаном -->
+    <path d="M734 686 C792 716 898 716 958 686"
+          fill="none" stroke="#9E431A" stroke-width="13" stroke-linecap="round"/>
+  </g>
 </svg>

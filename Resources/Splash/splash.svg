@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <circle cx="64" cy="64" r="58" fill="#E4F0E9"/>
-  <path d="M18 96 L50 42 L70 74 L86 52 L112 96 Z" fill="#2E7D4F"/>
-  <circle cx="92" cy="38" r="10" fill="#E8A33D"/>
+  <!-- Гора (как на иконке приложения) -->
+  <path d="M6 92 L58 22 L82 56 L90 44 L122 92 Z" fill="#2E5744"/>
+  <!-- Тропа -->
+  <path d="M24 118
+           C36 106 30 98 42 90
+           C54 82 48 72 58 62"
+        fill="none" stroke="#CE5A1C" stroke-width="8" stroke-linecap="round"/>
 </svg>
